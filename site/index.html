@@ -254,20 +254,31 @@
         <div class="section-head" data-reveal>
           <p class="sec-label"><span class="sec-num">03</span><span class="eyebrow" data-i18n="in.eyebrow">Install</span></p>
           <div>
-            <h2 data-i18n="in.title">Two lines in Claude Code</h2>
-            <p class="lead" data-i18n="in.lead">The plugin installs the router, all fifteen specialists and the optional dynamic workflows. Use one install path per tool, not both.</p>
+            <h2 data-i18n="in.title">Install it wherever you work</h2>
+            <p class="lead" data-i18n="in.lead">Install the whole suite or a single specialist, in Claude Code, any other coding agent, or Claude.ai. Every route installs the same files. Use one install path per tool, not both.</p>
           </div>
         </div>
         <div class="tabs" data-reveal>
           <div class="tablist" role="tablist" aria-label="Install method">
             <button role="tab" id="in-plugin" data-key="plugin" aria-controls="in-plugin-p" aria-selected="true" data-i18n="in.tabPlugin">Claude Code plugin</button>
-            <button role="tab" id="in-script" data-key="script" aria-controls="in-script-p" aria-selected="false" data-i18n="in.tabScript">Codex · Gemini CLI · manual</button>
+            <button role="tab" id="in-npx" data-key="npx" aria-controls="in-npx-p" aria-selected="false" data-i18n="in.tabNpx">Any agent (npx)</button>
+            <button role="tab" id="in-script" data-key="script" aria-controls="in-script-p" aria-selected="false" data-i18n="in.tabScript">git clone · manual</button>
             <button role="tab" id="in-web" data-key="web" aria-controls="in-web-p" aria-selected="false">Claude.ai</button>
           </div>
           <div class="tabpanel" role="tabpanel" id="in-plugin-p" aria-labelledby="in-plugin">
             <div class="code"><span class="lang">claude code</span><pre><code>/plugin marketplace add takaoumehara/superforge-skill
-/plugin install superforge-skills@superforge</code></pre></div>
-            <p class="muted small" data-i18n="in.pluginNote">Recommended. Open a new session afterwards and start a phase with <code>superforge</code>.</p>
+/plugin install superforge-skills@superforge
+
+# or one specialist on its own
+/plugin install superforge-story@superforge</code></pre></div>
+            <p class="muted small" data-i18n="in.pluginNote">Recommended. Install the suite or single specialists, not both. Open a new session afterwards and start a phase with <code>superforge</code>.</p>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="in-npx-p" aria-labelledby="in-npx" hidden>
+            <div class="code"><span class="lang">bash</span><pre><code>npx skills add takaoumehara/superforge-skill
+
+# one skill, available in every project
+npx skills add takaoumehara/superforge-skill --skill superforge-story -g</code></pre></div>
+            <p class="muted small" data-i18n="in.npxNote">The open <code>skills</code> CLI installs into Claude Code, Codex, Cursor, Gemini CLI, OpenCode and dozens more. Needs Node.js 22.20 or later.</p>
           </div>
           <div class="tabpanel" role="tabpanel" id="in-script-p" aria-labelledby="in-script" hidden>
             <div class="code"><span class="lang">bash</span><pre><code>git clone https://github.com/takaoumehara/superforge-skill.git
@@ -276,9 +287,8 @@ cd superforge-skill
             <p class="muted small" data-i18n="in.scriptNote">Links every skill into the tool directories already on the machine, including <code>~/.agents/skills</code> and <code>~/.codex/skills</code>. On Windows use <code>.\install.ps1</code>.</p>
           </div>
           <div class="tabpanel" role="tabpanel" id="in-web-p" aria-labelledby="in-web" hidden>
-            <div class="code"><span class="lang">bash</span><pre><code>python3 scripts/package_skills.py --claude-web
-# upload dist/superforge-claude-web.zip in Customize → Skills</code></pre></div>
-            <p class="muted small" data-i18n="in.webNote">One ZIP holds the router and all fifteen guides. Dynamic workflows are not available in the browser; the bundle uses the prose fallback.</p>
+            <p><a class="btn btn-ghost" href="https://github.com/takaoumehara/superforge-skill/releases/latest/download/superforge-claude-web.zip" data-i18n="in.webDownload">Download superforge-claude-web.zip</a></p>
+            <p class="muted small" data-i18n="in.webNote">Upload it in Customize → Skills → + → Create skill → Upload a skill. One ZIP holds the router and all fifteen guides; single-skill ZIPs are on the <a href="https://github.com/takaoumehara/superforge-skill/releases/latest">releases page</a>. An organization owner can upload the same ZIP for every member. Dynamic workflows are not available in the browser; the bundle uses the prose fallback.</p>
           </div>
         </div>
 
@@ -289,6 +299,7 @@ cd superforge-skill
             <tr><td>Claude Code</td><td data-i18n="in.cc">Skills plus optional dynamic workflows</td></tr>
             <tr><td>Codex CLI / app</td><td data-i18n="in.codex">Skills through <code>~/.agents/skills</code> or <code>~/.codex/skills</code></td></tr>
             <tr><td>Gemini CLI / Antigravity</td><td data-i18n="in.gemini">Skills through their discovered skill directories</td></tr>
+            <tr><td>Cursor · OpenCode · others</td><td data-i18n="in.others">Skills through <code>npx skills add</code></td></tr>
             <tr><td>Claude.ai</td><td data-i18n="in.web">Standalone ZIP; no dynamic workflow runtime</td></tr>
           </tbody>
         </table></div>

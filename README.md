@@ -105,6 +105,16 @@ It writes project state only when the decision must survive the conversation. It
 
 ## Install
 
+Pick the row that matches where you work. Every route installs the same files.
+
+| You use | Fastest route |
+|---|---|
+| Claude Code | Plugin — the whole suite, or one skill on its own |
+| Codex, Cursor, Gemini CLI, OpenCode, and other agents | `npx skills add` |
+| Claude.ai (browser, desktop, mobile) | Download a ZIP from Releases and upload it |
+| A team or organization | Project settings (Claude Code) or organization skills (Claude.ai) |
+| No package manager, or offline | `git clone` + `install.sh` |
+
 ### Claude Code plugin (recommended)
 
 ```text
@@ -113,36 +123,88 @@ It writes project state only when the decision must survive the conversation. It
 ```
 
 This installs the router, all fifteen specialists, and the optional dynamic workflows.
+To install **one specialist on its own** — for example only the story skill — install
+it by name instead:
 
-### Other local AI tools (Codex, Gemini CLI, …) or a manual Claude Code install
+```text
+/plugin install superforge-story@superforge
+```
+
+Every specialist is listed in the same marketplace under its own name
+(`superforge-brain`, `superforge-ui`, …). Install either the suite or single skills,
+not both, or the same skill appears twice.
+
+From a shell or a script, without opening a session:
+
+```bash
+claude plugin marketplace add takaoumehara/superforge-skill
+claude plugin install superforge-skills@superforge --scope user
+claude plugin update superforge-skills@superforge     # later
+```
+
+**For a team**, commit this to the project's `.claude/settings.json`. Teammates are
+offered the marketplace when they trust the folder, then run
+`claude plugin install superforge-skills@superforge --scope project` once.
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "superforge": { "source": { "source": "github", "repo": "takaoumehara/superforge-skill" } }
+  },
+  "enabledPlugins": { "superforge-skills@superforge": true }
+}
+```
+
+### Any coding agent — `npx skills`
+
+The open [`skills`](https://github.com/vercel-labs/skills) CLI installs Agent Skills
+into Claude Code, Codex, Cursor, Gemini CLI, OpenCode, and dozens more. It needs
+Node.js 22.20 or later.
+
+```bash
+npx skills add takaoumehara/superforge-skill                              # choose skills and agents
+npx skills add takaoumehara/superforge-skill --skill superforge-story -g  # one skill, all projects
+npx skills update                                                         # later
+```
+
+### Claude.ai — download and upload
+
+1. Download a ZIP from the [latest release](https://github.com/takaoumehara/superforge-skill/releases/latest):
+   - [`superforge-claude-web.zip`](https://github.com/takaoumehara/superforge-skill/releases/latest/download/superforge-claude-web.zip) — the router and all fifteen guides as one skill;
+   - or a single skill, e.g. [`superforge-story.zip`](https://github.com/takaoumehara/superforge-skill/releases/latest/download/superforge-story.zip).
+2. In Claude.ai, enable **Code execution and file creation** under
+   **Settings → Capabilities** if Skills is hidden.
+3. Open **Customize → Skills**, click **+ → Create skill → Upload a skill**, and choose
+   the ZIP.
+
+**For an organization**, an owner can upload the same ZIP under the organization's
+skills settings so every member gets it. Claude Code dynamic workflows are not
+available in the browser; the bundle uses the complete prose fallback instead.
+
+To build the ZIPs yourself: `python3 scripts/package_skills.py --claude-web`
+(one bundle) or `python3 scripts/package_skills.py` (one ZIP per skill).
+
+### Claude API
+
+Upload a skill folder to your workspace with the
+[Skills API](https://platform.claude.com/docs/en/build-with-claude/skills-guide)
+(`POST /v1/skills`), then attach it to requests. Each `skills/<name>/` folder is a
+valid upload as it is.
+
+### Manual install for local tools (git clone)
 
 ```bash
 git clone https://github.com/takaoumehara/superforge-skill.git
 cd superforge-skill
-./install.sh
+./install.sh            # Windows PowerShell: .\install.ps1
 ```
 
-Windows PowerShell:
-
-```powershell
-git clone https://github.com/takaoumehara/superforge-skill.git
-cd superforge-skill
-.\install.ps1
-```
-
-The installer links every skill into the compatible tool directories already present on the machine, including `~/.agents/skills` and `~/.codex/skills`. Run `./install.sh --dry-run` to preview or `./install.sh --update` to pull and refresh Claude Code workflow copies. The installer also links into `~/.claude/skills` when that directory exists, so on a machine where the Claude Code plugin is installed the same skills would appear twice; use one path for Claude Code, not both.
-
-### Claude.ai in the browser — one ZIP
-
-Build one standalone upload containing the router and all fifteen specialist guides:
-
-```bash
-python3 scripts/package_skills.py --claude-web
-```
-
-In Claude.ai, enable **Code execution and file creation** under **Settings → Capabilities** if Skills is hidden. Then open **Customize → Skills**, click **+ → Create skill → Upload a skill**, and select `dist/superforge-claude-web.zip`. The bundle contains one top-level `superforge` skill, so one upload is enough. Claude Code dynamic workflows are not available in the browser; the bundle uses the complete prose fallback instead.
-
-To create separate per-skill ZIPs, run `python3 scripts/package_skills.py` without the option.
+The installer links every skill into the compatible tool directories already present
+on the machine, including `~/.agents/skills` and `~/.codex/skills`. Run
+`./install.sh --dry-run` to preview or `./install.sh --update` to pull and refresh
+Claude Code workflow copies. It also links into `~/.claude/skills` when that directory
+exists, so on a machine where the Claude Code plugin is installed the same skills
+would appear twice; use one path for Claude Code, not both.
 
 ## Compatibility and limits
 

@@ -113,6 +113,29 @@ def check_diagrams(errors: list[str]) -> None:
                 errors.append(f"{relative}: missing stable mode label {token}")
 
 
+def check_marketplace(errors: list[str]) -> None:
+    """Every specialist must also be installable on its own from the marketplace."""
+    import json
+
+    try:
+        market = json.loads(read(".claude-plugin/marketplace.json"))
+    except (FileNotFoundError, ValueError) as exc:
+        errors.append(f"marketplace.json unreadable: {exc}")
+        return
+    entries = {plugin.get("name"): plugin for plugin in market.get("plugins", [])}
+    if "superforge-skills" not in entries:
+        errors.append("marketplace.json: missing the full-suite plugin superforge-skills")
+    for specialist in SPECIALISTS:
+        entry = entries.get(specialist)
+        if entry is None:
+            errors.append(f"marketplace.json: missing single-skill plugin {specialist}")
+            continue
+        source = entry.get("source", {})
+        if not isinstance(source, dict) or source.get("source") != "git-subdir" \
+                or source.get("path") != f"skills/{specialist}":
+            errors.append(f"marketplace.json: {specialist} must be a git-subdir source at skills/{specialist}")
+
+
 def check_portfolio(errors: list[str]) -> None:
     relative = "PORTFOLIO_CASE_STUDY.ja.md"
     try:
@@ -272,6 +295,7 @@ def main() -> int:
     errors: list[str] = []
     check_readmes(errors)
     check_diagrams(errors)
+    check_marketplace(errors)
     check_portfolio(errors)
     if not args.skip_zip:
         check_zip(errors, args.zip.resolve())

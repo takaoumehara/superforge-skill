@@ -24,11 +24,9 @@ compatibility: >
   Reads docs/brief.md when present and writes docs/product-idea.md plus,
   for a full sweep, docs/product-idea.ledger.json and docs/product-idea.html
   (rendered from assets/idea-map.html).
-  The market pass uses web search when available; without it, mark market
-  status as unknown rather than guessing.
-  Claude Code can run the sweep as workflows/superforge-brain-sweep.js (fresh
-  context per element batch); elsewhere the prose procedure below is complete.
-  Delegates to installed ideation skills when available; works alone when they are absent.
+  Uses web search for the market pass when available, else marks it unknown.
+  Claude Code can run the sweep as workflows/superforge-brain-sweep.js;
+  elsewhere the prose procedure is complete. Works without other skills.
 ---
 
 # Superforge Brain — the BreakBias engine

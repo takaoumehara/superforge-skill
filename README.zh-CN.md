@@ -101,36 +101,85 @@ Superforge把工作、完成验证和发布许可分开。`superforge-verify` �
 
 ## 安装
 
-### Claude Code插件（推荐）
+选择与你的工作环境对应的一行。每种方式安装的文件都相同。
+
+| 你使用 | 最快的方式 |
+|---|---|
+| Claude Code | 插件：整套，或只装一个技能 |
+| Codex、Cursor、Gemini CLI、OpenCode 等其他智能体 | `npx skills add` |
+| Claude.ai（浏览器、桌面、移动端） | 从 Releases 下载 ZIP 并上传 |
+| 团队或组织 | 项目设置（Claude Code）或组织技能（Claude.ai） |
+| 没有包管理器或离线 | `git clone` + `install.sh` |
+
+### Claude Code 插件（推荐）
 
 ```text
 /plugin marketplace add takaoumehara/superforge-skill
 /plugin install superforge-skills@superforge
 ```
 
-会一并安装路由器、十五个专业技能和可选的动态workflow。
+会一并安装路由器、十五个专业技能和可选的动态workflow。若只想安装**一个专业技能**（例如只装故事技能），按名称安装：
 
-### 其他本地AI工具（Codex、Gemini CLI等）或手动安装到Claude Code
+```text
+/plugin install superforge-story@superforge
+```
+
+每个专业技能都以自己的名称（`superforge-brain`、`superforge-ui` 等）列在同一个市场中。整套和单个技能只选其一，否则同一技能会出现两次。
+
+不打开会话，直接在终端或脚本中安装：
+
+```bash
+claude plugin marketplace add takaoumehara/superforge-skill
+claude plugin install superforge-skills@superforge --scope user
+claude plugin update superforge-skills@superforge
+```
+
+**团队使用时**，把以下内容提交到项目的 `.claude/settings.json`。成员信任该文件夹后会看到这个市场，然后各自运行一次 `claude plugin install superforge-skills@superforge --scope project`。
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "superforge": { "source": { "source": "github", "repo": "takaoumehara/superforge-skill" } }
+  },
+  "enabledPlugins": { "superforge-skills@superforge": true }
+}
+```
+
+### 任意编程智能体 — `npx skills`
+
+开放的 [`skills`](https://github.com/vercel-labs/skills) CLI 可以把技能安装到 Claude Code、Codex、Cursor、Gemini CLI、OpenCode 等数十种智能体中。需要 Node.js 22.20 或更高版本。
+
+```bash
+npx skills add takaoumehara/superforge-skill
+npx skills add takaoumehara/superforge-skill --skill superforge-story -g
+npx skills update
+```
+
+### Claude.ai — 下载并上传
+
+1. 从[最新版本](https://github.com/takaoumehara/superforge-skill/releases/latest)下载 ZIP：
+   - [`superforge-claude-web.zip`](https://github.com/takaoumehara/superforge-skill/releases/latest/download/superforge-claude-web.zip)：把路由器和十五份专业指南合成一个技能；
+   - 或单个技能，例如 [`superforge-story.zip`](https://github.com/takaoumehara/superforge-skill/releases/latest/download/superforge-story.zip)。
+2. 如果没有显示 Skills，请在 **Settings → Capabilities** 中启用 **Code execution and file creation**。
+3. 打开 **Customize → Skills**，选择 **+ → Create skill → Upload a skill**，再选择 ZIP。
+
+**组织使用时**，所有者可以在组织的技能设置中上传同一个 ZIP，分发给所有成员。Claude.ai 没有 Claude Code 的动态workflow运行环境，压缩包会改用完整的文字流程。
+
+如需自行生成 ZIP：`python3 scripts/package_skills.py --claude-web`（合成一个）或 `python3 scripts/package_skills.py`（每个技能一个）。
+
+### Claude API
+
+使用 [Skills API](https://platform.claude.com/docs/en/build-with-claude/skills-guide)（`POST /v1/skills`）把技能文件夹上传到工作区，然后在请求中附加。每个 `skills/<name>/` 文件夹都可以直接上传。
+
+### 本地工具手动安装（git clone）
 
 ```bash
 git clone https://github.com/takaoumehara/superforge-skill.git
 cd superforge-skill
-./install.sh
+./install.sh            # Windows PowerShell: .\install.ps1
 ```
 
-Windows请使用 `.\install.ps1`。安装程序会把十五个技能链接到机器上已经存在的兼容目录，包括 `~/.agents/skills` 和 `~/.codex/skills`。`./install.sh --dry-run` 可预览，`./install.sh --update` 会同时刷新Claude Code workflow副本。
-
-如果存在 `~/.claude/skills`，安装程序也会链接到那里。在已安装Claude Code插件的机器上同时使用，同样的技能会出现两次，因此Claude Code请只选择一种方式。
-
-### 浏览器版Claude.ai——一个ZIP
-
-```bash
-python3 scripts/package_skills.py --claude-web
-```
-
-如果Claude.ai中没有显示Skills，请先在 **Settings → Capabilities** 中启用 **Code execution and file creation**。然后打开 **Customize → Skills**，依次选择 **+ → Create skill → Upload a skill**，再上传 `dist/superforge-claude-web.zip`。路由器和十五份专业指南都包含在一个顶层 `superforge` 技能中，因此只需上传一次。Claude.ai没有Claude Code的动态workflow运行环境，压缩包会改用完整的文字流程。
-
-如需每个技能各自的ZIP，请直接运行不带参数的 `python3 scripts/package_skills.py`。
+安装脚本会把所有技能链接到本机已有的兼容工具目录，包括 `~/.agents/skills` 和 `~/.codex/skills`。用 `./install.sh --dry-run` 预览，用 `./install.sh --update` 更新。如果存在 `~/.claude/skills` 也会链接到那里，因此装了 Claude Code 插件的机器上同一技能会出现两次；在 Claude Code 中只用一种方式。
 
 ## 兼容性与限制
 

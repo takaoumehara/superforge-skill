@@ -101,36 +101,85 @@ Superforge는 작업, 완료 검증, 출시 판단을 분리합니다. `superfor
 
 ## 설치
 
-### Claude Code 플러그인 (권장)
+작업하는 환경에 맞는 줄을 고르세요. 어떤 방법이든 같은 파일이 설치됩니다.
+
+| 사용하는 것 | 가장 빠른 방법 |
+|---|---|
+| Claude Code | 플러그인: 전체 제품군 또는 스킬 하나만 |
+| Codex, Cursor, Gemini CLI, OpenCode 등 다른 에이전트 | `npx skills add` |
+| Claude.ai(브라우저, 데스크톱, 모바일) | Releases에서 ZIP을 내려받아 업로드 |
+| 팀 또는 조직 | 프로젝트 설정(Claude Code) 또는 조직 스킬(Claude.ai) |
+| 패키지 관리자 없음 또는 오프라인 | `git clone` + `install.sh` |
+
+### Claude Code 플러그인(권장)
 
 ```text
 /plugin marketplace add takaoumehara/superforge-skill
 /plugin install superforge-skills@superforge
 ```
 
-라우터, 열다섯 전문 스킬, 선택적 동적 workflow가 함께 설치됩니다.
+라우터, 열다섯 전문 스킬, 선택적 동적 workflow가 함께 설치됩니다. **전문 스킬 하나만** 설치하려면(예: 스토리 스킬만) 이름으로 설치합니다.
 
-### 기타 로컬 AI 도구 (Codex, Gemini CLI 등) 또는 Claude Code 수동 설치
+```text
+/plugin install superforge-story@superforge
+```
+
+모든 전문 스킬이 같은 마켓플레이스에 각자의 이름(`superforge-brain`, `superforge-ui` 등)으로 올라 있습니다. 전체 제품군과 개별 스킬을 함께 설치하면 같은 스킬이 두 번 보이므로 한쪽만 사용하세요.
+
+세션을 열지 않고 셸이나 스크립트에서 설치하려면:
+
+```bash
+claude plugin marketplace add takaoumehara/superforge-skill
+claude plugin install superforge-skills@superforge --scope user
+claude plugin update superforge-skills@superforge
+```
+
+**팀에서 사용할 때**는 프로젝트의 `.claude/settings.json`에 다음을 커밋합니다. 팀원이 폴더를 신뢰하면 마켓플레이스가 제안되고, 각자 한 번 `claude plugin install superforge-skills@superforge --scope project`를 실행합니다.
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "superforge": { "source": { "source": "github", "repo": "takaoumehara/superforge-skill" } }
+  },
+  "enabledPlugins": { "superforge-skills@superforge": true }
+}
+```
+
+### 모든 코딩 에이전트 — `npx skills`
+
+오픈 [`skills`](https://github.com/vercel-labs/skills) CLI는 Claude Code, Codex, Cursor, Gemini CLI, OpenCode 등 수십 개 에이전트에 스킬을 설치합니다. Node.js 22.20 이상이 필요합니다.
+
+```bash
+npx skills add takaoumehara/superforge-skill
+npx skills add takaoumehara/superforge-skill --skill superforge-story -g
+npx skills update
+```
+
+### Claude.ai — 내려받아 업로드
+
+1. [최신 릴리스](https://github.com/takaoumehara/superforge-skill/releases/latest)에서 ZIP을 내려받습니다.
+   - [`superforge-claude-web.zip`](https://github.com/takaoumehara/superforge-skill/releases/latest/download/superforge-claude-web.zip): 라우터와 열다섯 전문 가이드를 하나의 스킬로 묶은 파일
+   - 또는 스킬 하나만. 예: [`superforge-story.zip`](https://github.com/takaoumehara/superforge-skill/releases/latest/download/superforge-story.zip)
+2. Skills가 보이지 않으면 **Settings → Capabilities**에서 **Code execution and file creation**을 켭니다.
+3. **Customize → Skills**를 열고 **+ → Create skill → Upload a skill**에서 ZIP을 선택합니다.
+
+**조직에서 사용할 때**는 소유자가 같은 ZIP을 조직의 스킬 설정에 업로드하면 모든 구성원에게 배포됩니다. Claude.ai에는 Claude Code 동적 workflow 런타임이 없으므로 완전한 문서형 대체 절차를 사용합니다.
+
+ZIP을 직접 만들려면 `python3 scripts/package_skills.py --claude-web`(하나로 묶기) 또는 `python3 scripts/package_skills.py`(스킬별)를 실행합니다.
+
+### Claude API
+
+[Skills API](https://platform.claude.com/docs/en/build-with-claude/skills-guide)(`POST /v1/skills`)로 스킬 폴더를 워크스페이스에 업로드하고 요청에 첨부합니다. 각 `skills/<name>/` 폴더는 그대로 업로드할 수 있습니다.
+
+### 로컬 도구에 수동 설치(git clone)
 
 ```bash
 git clone https://github.com/takaoumehara/superforge-skill.git
 cd superforge-skill
-./install.sh
+./install.sh            # Windows PowerShell: .\install.ps1
 ```
 
-Windows에서는 `.\install.ps1`을 사용합니다. 설치 프로그램은 이미 존재하는 호환 디렉터리에 열다섯 스킬을 연결하며 `~/.agents/skills`와 `~/.codex/skills`도 지원합니다. `./install.sh --dry-run`은 변경을 미리 보여 주고, `./install.sh --update`는 Claude Code workflow 사본까지 갱신합니다.
-
-설치 프로그램은 `~/.claude/skills`가 있으면 그곳에도 연결합니다. Claude Code 플러그인을 설치한 컴퓨터에서 함께 쓰면 같은 스킬이 두 번 보이므로, Claude Code에서는 한 가지 방법만 사용하세요.
-
-### 브라우저 Claude.ai — ZIP 하나
-
-```bash
-python3 scripts/package_skills.py --claude-web
-```
-
-Claude.ai에 Skills가 보이지 않으면 먼저 **Settings → Capabilities**에서 **Code execution and file creation**을 켭니다. 그런 다음 **Customize → Skills**를 열고 **+ → Create skill → Upload a skill**을 차례로 선택한 뒤 `dist/superforge-claude-web.zip`을 업로드합니다. 라우터와 열다섯 전문 가이드가 하나의 `superforge` 스킬 안에 들어 있어 한 번만 업로드하면 됩니다. Claude.ai에는 Claude Code 동적 workflow 런타임이 없으므로 완전한 문서형 대체 절차를 사용합니다.
-
-스킬별 ZIP이 필요하면 옵션 없이 `python3 scripts/package_skills.py`를 실행합니다.
+설치 스크립트는 이미 있는 호환 도구 디렉터리(`~/.agents/skills`, `~/.codex/skills` 등)에 모든 스킬을 연결합니다. `./install.sh --dry-run`으로 미리 보고 `./install.sh --update`로 갱신합니다. `~/.claude/skills`가 있으면 그곳에도 연결하므로 Claude Code 플러그인을 설치한 머신에서는 같은 스킬이 두 번 보입니다. Claude Code에서는 한 가지 방법만 사용하세요.
 
 ## 호환성과 한계
 

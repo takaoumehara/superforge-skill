@@ -16,6 +16,18 @@ through five steps — **Stop, Stay, Feel, Finish, Send** — calibrated to the 
 stage (ToFu / MoFu / BoFu), and nothing is handed over until a 16-gate **Story Audit**
 passes with evidence.
 
+## Install just this skill
+
+| Where | How |
+|---|---|
+| Claude Code | `/plugin marketplace add takaoumehara/superforge-skill` then `/plugin install superforge-story@superforge` |
+| Any coding agent | `npx skills add takaoumehara/superforge-skill --skill superforge-story` |
+| Claude.ai | Download [`superforge-story.zip`](https://github.com/takaoumehara/superforge-skill/releases/latest/download/superforge-story.zip), then Customize → Skills → Upload a skill |
+| Claude API | Upload this folder with the Skills API (`POST /v1/skills`) |
+
+It works on its own. With the rest of the suite installed, it hands layout to
+`superforge-ui`, voice to `superforge-brand`, and claim legality to `superforge-ship`.
+
 ## The five steps
 
 | Step | Job | Rules it enforces |
