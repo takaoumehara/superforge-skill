@@ -83,7 +83,7 @@ Las personas expertas pueden invocar una especialidad directamente, pero no es o
 El ahorro procede de la estructura, no de una promesa sobre el precio de un proveedor:
 
 - normalmente solo están visibles los metadatos breves de cada skill;
-- el router de 99 líneas se carga al comenzar una fase;
+- el router de 100 líneas se carga al comenzar una fase;
 - el trabajo Small se resuelve en línea;
 - el trabajo Medium carga una sola especialidad principal;
 - el trabajo Large carga especialidades en secuencia, no todas a la vez;

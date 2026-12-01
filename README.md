@@ -83,7 +83,7 @@ Direct invocation still works for experts, but it is optional.
 The saving comes from structure, not a promise about a particular vendor's price:
 
 - only skill metadata is normally discoverable;
-- the 99-line router loads at a phase boundary;
+- the 100-line router loads at a phase boundary;
 - Small work stays inline;
 - Medium work loads one primary specialist;
 - Large work loads specialists in sequence rather than all at once;

@@ -29,7 +29,7 @@
   <path class="acc-s" d="M402 210 H468 Q476 210 476 202 V58 Q476 50 484 50 H654 Q662 50 662 58 V154 Q662 162 668 162" fill="none" stroke-width="1.5"/>
   <rect class="ink" x="396" y="78" width="6" height="264" rx="3"/>
   <text class="faint mono" x="418" y="92" font-size="10" letter-spacing="1.5">ROUTER</text>
-  <text class="ink2 mono" x="418" y="108" font-size="11">99 lines</text>
+  <text class="ink2 mono" x="418" y="108" font-size="11">100 lines</text>
   <g class="mono" font-size="10" letter-spacing="1">
     <text class="faint" x="418" y="300">S  inline</text>
     <text class="acc" x="418" y="316">M  one specialist</text>
