@@ -62,7 +62,7 @@ Colour and type go to `superforge-ui` to become tokens in `docs/design.md`. This
 
 ## 🚀 Install & Usage
 
-### 🖥️ Install all fourteen skills (once)
+### 🖥️ Install all fifteen skills (once)
 
 Clone the repository and run the installer. It links every skill into every skills directory it finds on this machine — Claude Code, Codex CLI, Gemini CLI, Antigravity.
 

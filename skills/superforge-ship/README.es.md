@@ -80,7 +80,7 @@ Camino de rollback, un interruptor **para la parte arriesgada en concreto**, una
 
 ## 🚀 Instalación y uso
 
-### 🖥️ Instala las catorce skills (una vez)
+### 🖥️ Instala las quince skills (una vez)
 
 ```bash
 git clone https://github.com/takaoumehara/superforge-skill

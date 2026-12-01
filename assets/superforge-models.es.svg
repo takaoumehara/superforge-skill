@@ -31,7 +31,7 @@
   <rect x="340" y="118" width="244" height="282" rx="18" fill="#16342f" stroke="#3fa98a" stroke-width="1.5"/>
   <text x="360" y="156" class="label accent" text-anchor="start">02</text>
   <text x="360" y="196" class="label white" text-anchor="start">Al empezar una fase</text>
-  <text x="360" y="254" class="body accent" text-anchor="start">Router de 99 líneas · 713</text>
+  <text x="360" y="254" class="body accent" text-anchor="start">Router de 100 líneas · 775</text>
   <text x="360" y="277" class="body accent" text-anchor="start">palabras</text>
   <text x="360" y="326" class="small muted" text-anchor="start">Se lee una vez y se reutiliza</text>
   <text x="360" y="348" class="small muted" text-anchor="start">la ruta activa</text>

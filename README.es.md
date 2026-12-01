@@ -2,6 +2,8 @@
 
 [English](./README.md) · [日本語](./README.ja.md) · [简体中文](./README.zh-CN.md) · **Español** · [한국어](./README.ko.md)
 
+**Sitio web:** [superforge-skill-docs.vercel.app](https://superforge-skill-docs.vercel.app)
+
 **Una sola puerta de entrada para crear un producto. Describe el resultado y la IA elige la ruta mínima entre estrategia, diseño, implementación, pruebas y publicación.**
 
 <!-- superforge-contract: phase-once auto-route follow-up -->
@@ -54,7 +56,7 @@ Es un **Thin Router**: no carga toda la suite en cada petición.
   <img src="./assets/superforge-models.es.svg" alt="Superforge carga solo el contexto necesario para el tamaño y la fase actuales" width="100%">
 </p>
 
-## Catorce rutas especializadas
+## Quince rutas especializadas
 
 `superforge` es la recepción. Puede dirigir el trabajo a:
 
@@ -63,6 +65,7 @@ Es un **Thin Router**: no carga toda la suite en cada petición.
 | Pensar | [`superforge-brain`](./skills/superforge-brain/README.md) | explorar y evaluar ideas de producto |
 | Pensar | [`superforge-biz`](./skills/superforge-biz/README.md) | mercado, precios, modelo de negocio y valor |
 | Pensar | [`superforge-brand`](./skills/superforge-brand/README.md) | dirección de marca, voz y sistema visual |
+| Pensar | [`superforge-story`](./skills/superforge-story/README.md) | guiones de vídeo, artículos y textos de landing que detienen, retienen y se comparten |
 | Pensar | [`superforge-roast`](./skills/superforge-roast/README.md) | descubrir debilidades antes que los usuarios |
 | Construir | [`superforge-dev`](./skills/superforge-dev/README.md) | planificar e implementar funciones con varios componentes |
 | Construir | [`superforge-ui`](./skills/superforge-ui/README.md) | diseñar y construir interfaces Web, iOS y Android |
@@ -82,7 +85,7 @@ Las personas expertas pueden invocar una especialidad directamente, pero no es o
 El ahorro procede de la estructura, no de una promesa sobre el precio de un proveedor:
 
 - normalmente solo están visibles los metadatos breves de cada skill;
-- el router de 99 líneas se carga al comenzar una fase;
+- el router de 100 líneas se carga al comenzar una fase;
 - el trabajo Small se resuelve en línea;
 - el trabajo Medium carga una sola especialidad principal;
 - el trabajo Large carga especialidades en secuencia, no todas a la vez;
@@ -100,6 +103,16 @@ Solo guarda estado cuando una decisión debe sobrevivir a la conversación. El r
 
 ## Instalación
 
+Elige la fila que corresponde a donde trabajas. Todas las rutas instalan los mismos archivos.
+
+| Usas | Ruta más rápida |
+|---|---|
+| Claude Code | Plugin: la suite completa o una sola skill |
+| Codex, Cursor, Gemini CLI, OpenCode y otros agentes | `npx skills add` |
+| Claude.ai (navegador, escritorio, móvil) | Descarga un ZIP de Releases y súbelo |
+| Un equipo u organización | Ajustes del proyecto (Claude Code) o skills de organización (Claude.ai) |
+| Sin gestor de paquetes o sin conexión | `git clone` + `install.sh` |
+
 ### Plugin de Claude Code (recomendado)
 
 ```text
@@ -107,29 +120,68 @@ Solo guarda estado cuando una decisión debe sobrevivir a la conversación. El r
 /plugin install superforge-skills@superforge
 ```
 
-Instala el router, las catorce especialidades y los workflows dinámicos opcionales.
+Instala el router, las quince especialidades y los workflows dinámicos opcionales. Para instalar **una sola especialidad** —por ejemplo, solo la skill de historias— instálala por su nombre:
 
-### Otras herramientas locales (Codex, Gemini CLI…) o instalación manual en Claude Code
+```text
+/plugin install superforge-story@superforge
+```
+
+Cada especialidad aparece en el mismo marketplace con su propio nombre (`superforge-brain`, `superforge-ui`, …). Instala la suite o skills sueltas, no ambas, o la misma skill aparecerá dos veces.
+
+Desde una terminal o un script, sin abrir una sesión:
+
+```bash
+claude plugin marketplace add takaoumehara/superforge-skill
+claude plugin install superforge-skills@superforge --scope user
+claude plugin update superforge-skills@superforge
+```
+
+**Para un equipo**, añade esto al `.claude/settings.json` del proyecto. Cada miembro verá el marketplace al confiar en la carpeta y ejecutará una vez `claude plugin install superforge-skills@superforge --scope project`.
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "superforge": { "source": { "source": "github", "repo": "takaoumehara/superforge-skill" } }
+  },
+  "enabledPlugins": { "superforge-skills@superforge": true }
+}
+```
+
+### Cualquier agente — `npx skills`
+
+La CLI abierta [`skills`](https://github.com/vercel-labs/skills) instala Agent Skills en Claude Code, Codex, Cursor, Gemini CLI, OpenCode y decenas más. Requiere Node.js 22.20 o posterior.
+
+```bash
+npx skills add takaoumehara/superforge-skill
+npx skills add takaoumehara/superforge-skill --skill superforge-story -g
+npx skills update
+```
+
+### Claude.ai — descargar y subir
+
+1. Descarga un ZIP de la [última versión](https://github.com/takaoumehara/superforge-skill/releases/latest):
+   - [`superforge-claude-web.zip`](https://github.com/takaoumehara/superforge-skill/releases/latest/download/superforge-claude-web.zip): el router y las quince guías como una sola skill;
+   - o una skill suelta, por ejemplo [`superforge-story.zip`](https://github.com/takaoumehara/superforge-skill/releases/latest/download/superforge-story.zip).
+2. Si Skills no aparece, activa **Code execution and file creation** en **Settings → Capabilities**.
+3. Abre **Customize → Skills**, elige **+ → Create skill → Upload a skill** y selecciona el ZIP.
+
+**Para una organización**, un propietario puede subir el mismo ZIP en los ajustes de skills de la organización para que todos los miembros lo reciban. Claude.ai no ejecuta los workflows dinámicos de Claude Code; el paquete usa los procedimientos escritos de respaldo.
+
+Para generar los ZIP tú mismo: `python3 scripts/package_skills.py --claude-web` (un paquete) o `python3 scripts/package_skills.py` (un ZIP por skill).
+
+### API de Claude
+
+Sube una carpeta de skill a tu workspace con la [Skills API](https://platform.claude.com/docs/en/build-with-claude/skills-guide) (`POST /v1/skills`) y adjúntala a las solicitudes. Cada carpeta `skills/<name>/` ya es una carga válida.
+
+### Instalación manual para herramientas locales (git clone)
 
 ```bash
 git clone https://github.com/takaoumehara/superforge-skill.git
 cd superforge-skill
-./install.sh
+./install.sh            # Windows PowerShell: .\install.ps1
 ```
 
-En Windows usa `.\install.ps1`. El instalador enlaza las quince skills en los directorios compatibles que ya existen, incluidos `~/.agents/skills` y `~/.codex/skills`. `./install.sh --dry-run` muestra los cambios y `./install.sh --update` actualiza también las copias de workflows de Claude Code.
-
-El instalador también enlaza en `~/.claude/skills` si ese directorio existe; si además tienes el plugin de Claude Code, las mismas skills aparecerían dos veces. Para Claude Code usa una sola vía.
-
-### Claude.ai en el navegador — un solo ZIP
-
-```bash
-python3 scripts/package_skills.py --claude-web
-```
-
-Si Skills no aparece en Claude.ai, activa primero **Code execution and file creation** en **Settings → Capabilities**. Después abre **Customize → Skills**, elige **+ → Create skill → Upload a skill** y selecciona `dist/superforge-claude-web.zip`. Incluye el router y las catorce guías especializadas dentro de una única skill `superforge`; basta una carga. Claude.ai no ejecuta los workflows dinámicos de Claude Code, por lo que el paquete usa los procedimientos escritos de respaldo.
-
-Para crear ZIP separados, ejecuta `python3 scripts/package_skills.py` sin esa opción.
+El instalador enlaza cada skill en los directorios de herramientas compatibles que ya existan, incluidos `~/.agents/skills` y `~/.codex/skills`. Usa `./install.sh --dry-run` para previsualizar o `./install.sh --update` para actualizar. También enlaza en `~/.claude/skills` si existe, así que con el plugin de Claude Code instalado las skills aparecerían dos veces; usa una sola ruta para Claude Code.
 
 ## Compatibilidad y límites
 
@@ -147,7 +199,7 @@ Superforge no abarata el modelo de la conversación activa, no garantiza exactit
 
 ```text
 skills/superforge/            Thin Router
-skills/superforge-*/          catorce especialidades
+skills/superforge-*/          quince especialidades
 workflows/                    workflows opcionales de Claude Code
 scripts/                      empaquetado y comprobaciones deterministas
 assets/                       diagramas públicos localizados

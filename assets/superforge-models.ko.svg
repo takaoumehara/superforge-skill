@@ -31,7 +31,7 @@
   <rect x="340" y="118" width="244" height="282" rx="18" fill="#16342f" stroke="#3fa98a" stroke-width="1.5"/>
   <text x="360" y="156" class="label accent" text-anchor="start">02</text>
   <text x="360" y="196" class="label white" text-anchor="start">단계 경계</text>
-  <text x="360" y="254" class="body accent" text-anchor="start">99줄 라우터 · 713단어</text>
+  <text x="360" y="254" class="body accent" text-anchor="start">100줄 라우터 · 775단어</text>
   <text x="360" y="326" class="small muted" text-anchor="start">한 번 읽고 활성 경로를 계속</text>
   <text x="360" y="348" class="small muted" text-anchor="start">사용</text>
   <path class="arrow" d="M587 259 H603"/>

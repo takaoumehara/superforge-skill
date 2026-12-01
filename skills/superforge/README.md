@@ -9,7 +9,7 @@
 
 ## What it is
 
-`superforge` is the thin front door to the fourteen `superforge-*` specialists.
+`superforge` is the thin front door to the fifteen `superforge-*` specialists.
 It decides whether a request is Small, Medium, or Large, selects one primary
 specialist when needed, and preserves verification and release gates.
 

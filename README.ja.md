@@ -2,6 +2,8 @@
 
 [English](./README.md) · **日本語** · [简体中文](./README.zh-CN.md) · [Español](./README.es.md) · [한국어](./README.ko.md)
 
+**Webサイト:** [superforge-skill-docs.vercel.app](https://superforge-skill-docs.vercel.app)
+
 **ものづくりの入口を一つに。作りたいものを伝えれば、戦略・デザイン・実装・検証・リリースの中から、AIが必要最小限の進め方を選びます。**
 
 <!-- superforge-contract: phase-once auto-route follow-up -->
@@ -54,15 +56,16 @@ superforge — 初めての人が3分で公開まで進めるよう、オンボ�
   <img src="./assets/superforge-models.ja.svg" alt="作業規模に応じて必要な情報だけを読み込む仕組み" width="100%">
 </p>
 
-## 14の専門スキル
+## 15の専門スキル
 
-`superforge` が案内役となり、次の14スキルから適切なものを選びます。
+`superforge` が案内役となり、次の15スキルから適切なものを選びます。
 
 | フェーズ | 専門スキル | 担当 |
 |---|---|---|
 | 考える | [`superforge-brain`](./skills/superforge-brain/README.md) | プロダクト案の発想と評価 |
 | 考える | [`superforge-biz`](./skills/superforge-biz/README.md) | 市場、価格、事業モデル、価値の根拠 |
 | 考える | [`superforge-brand`](./skills/superforge-brand/README.md) | ブランドの方向性、言葉、視覚システム |
+| 考える | [`superforge-story`](./skills/superforge-story/README.md) | 止まって、見続けられて、シェアされる動画台本・記事・LPコピー |
 | 考える | [`superforge-roast`](./skills/superforge-roast/README.md) | ユーザーに見つかる前に弱点を洗い出す |
 | 作る | [`superforge-dev`](./skills/superforge-dev/README.md) | 複数要素からなる機能の計画と実装 |
 | 作る | [`superforge-ui`](./skills/superforge-ui/README.md) | Web・iOS・AndroidのUI設計と実装 |
@@ -82,7 +85,7 @@ superforge — 初めての人が3分で公開まで進めるよう、オンボ�
 節約の中心は、特定企業の料金表ではなく、必要な情報だけを読む構造にあります。
 
 - 通常時に見えるのは各スキルの短い説明だけ
-- 99行のルーターを読むのは大きなフェーズの入口だけ
+- 100行のルーターを読むのは大きなフェーズの入口だけ
 - Smallはその場で処理する
 - Mediumは中心となる専門スキルを一つだけ読む
 - Largeでも全スキルを一度に読まず、必要な順番で使う
@@ -104,40 +107,86 @@ Superforgeでは、次の3つを同じ扱いにしません。
 
 ## インストール
 
-### Claude Codeのプラグイン（推奨）
+使っている環境に合う行を選んでください。どの方法でも中身は同じです。
+
+| 使っているもの | いちばん早い方法 |
+|---|---|
+| Claude Code | プラグイン（スイート全体、または1スキルだけ） |
+| Codex、Cursor、Gemini CLI、OpenCodeなど他のエージェント | `npx skills add` |
+| Claude.ai（ブラウザ・デスクトップ・モバイル） | ReleasesからZIPをダウンロードしてアップロード |
+| チームや組織 | プロジェクト設定（Claude Code）または組織スキル（Claude.ai） |
+| パッケージマネージャーなし・オフライン | `git clone` + `install.sh` |
+
+### Claude Codeプラグイン（推奨）
 
 ```text
 /plugin marketplace add takaoumehara/superforge-skill
 /plugin install superforge-skills@superforge
 ```
 
-ルーター、14の専門スキル、任意の動的ワークフローがまとめて入ります。
+ルーター、15の専門スキル、任意の動的ワークフローがまとめて入ります。
+**専門スキルを1つだけ**入れたい場合（たとえばストーリースキルだけ）は、名前を指定します。
 
-### その他のローカルAIツール（Codex、Gemini CLIなど）、またはClaude Codeへの手動導入
+```text
+/plugin install superforge-story@superforge
+```
+
+すべての専門スキルが、同じマーケットプレイスにそれぞれの名前（`superforge-brain`、`superforge-ui` など）で並んでいます。スイート全体と個別スキルの両方を入れると同じスキルが二重に表示されるので、どちらか一方にしてください。
+
+セッションを開かずに、シェルやスクリプトから入れる場合:
+
+```bash
+claude plugin marketplace add takaoumehara/superforge-skill
+claude plugin install superforge-skills@superforge --scope user
+claude plugin update superforge-skills@superforge     # 更新するとき
+```
+
+**チームで使う場合**は、プロジェクトの `.claude/settings.json` に次をコミットします。メンバーがフォルダを信頼するとマーケットプレイスが提示され、各自が一度だけ `claude plugin install superforge-skills@superforge --scope project` を実行します。
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "superforge": { "source": { "source": "github", "repo": "takaoumehara/superforge-skill" } }
+  },
+  "enabledPlugins": { "superforge-skills@superforge": true }
+}
+```
+
+### どのコーディングエージェントでも — `npx skills`
+
+オープンな [`skills`](https://github.com/vercel-labs/skills) CLIは、Claude Code、Codex、Cursor、Gemini CLI、OpenCodeなど数十のエージェントにスキルを入れられます。Node.js 22.20以上が必要です。
+
+```bash
+npx skills add takaoumehara/superforge-skill                              # スキルとエージェントを選ぶ
+npx skills add takaoumehara/superforge-skill --skill superforge-story -g  # 1スキルを全プロジェクトに
+npx skills update                                                         # 更新するとき
+```
+
+### Claude.ai — ダウンロードしてアップロード
+
+1. [最新リリース](https://github.com/takaoumehara/superforge-skill/releases/latest)からZIPをダウンロードします。
+   - [`superforge-claude-web.zip`](https://github.com/takaoumehara/superforge-skill/releases/latest/download/superforge-claude-web.zip) — ルーターと15の専門ガイドを1つのスキルにまとめたもの
+   - または1スキルだけ。例: [`superforge-story.zip`](https://github.com/takaoumehara/superforge-skill/releases/latest/download/superforge-story.zip)
+2. Skillsが表示されない場合は、**Settings → Capabilities** で **Code execution and file creation** を有効にします。
+3. **Customize → Skills** を開き、**+ → Create skill → Upload a skill** からZIPを選びます。
+
+**組織で使う場合**は、オーナーが同じZIPを組織のスキル設定からアップロードすると、メンバー全員に配布できます。Claude.aiにはClaude Codeの動的ワークフロー実行環境がないため、各専門スキルに書かれた通常手順で動きます。
+
+ZIPを自分で作る場合は、`python3 scripts/package_skills.py --claude-web`（1つにまとめる）または `python3 scripts/package_skills.py`（スキルごと）を実行します。
+
+### Claude API
+
+[Skills API](https://platform.claude.com/docs/en/build-with-claude/skills-guide)（`POST /v1/skills`）でスキルのフォルダをワークスペースにアップロードし、リクエストに添付します。`skills/<name>/` の各フォルダは、そのままアップロードできる形になっています。
+
+### ローカルツールへの手動インストール（git clone）
 
 ```bash
 git clone https://github.com/takaoumehara/superforge-skill.git
 cd superforge-skill
-./install.sh
+./install.sh            # Windows PowerShell: .\install.ps1
 ```
 
-Windows PowerShellでは `./install.sh` の代わりに `.\install.ps1` を使います。インストーラーは、端末内に存在する対応ツールのディレクトリだけを見つけ、各スキルへのシンボリックリンクを作ります。Codexでは `~/.agents/skills` と `~/.codex/skills` に対応しています。
-
-変更内容だけを確認する場合は `./install.sh --dry-run`、更新とClaude Code用ワークフローの再配置は `./install.sh --update` を使います。
-
-インストーラーは `~/.claude/skills` があればそこにもリンクを作ります。Claude Codeのプラグインを入れた端末で併用すると同じスキルが二重に見えるため、Claude Codeではどちらか一方だけを使ってください。
-
-### Claude Web版 — ZIP一つで導入
-
-ルーターと14の専門ガイドを一つにまとめたZIPを生成します。
-
-```bash
-python3 scripts/package_skills.py --claude-web
-```
-
-Claude.aiでSkillsが表示されない場合は、先に **Settings → Capabilities** で **Code execution and file creation** を有効にします。その後、**Customize → Skills** を開き、**+ → Create skill → Upload a skill** の順に進んで、生成された `dist/superforge-claude-web.zip` を選びます。トップ階層では一つの `superforge` スキルとして扱われるため、アップロードは一度だけです。
-
-Claude Web版にはClaude Codeの動的ワークフロー実行環境がありません。その機能は同梱せず、各専門スキルに書かれた通常手順へ切り替えます。スキルごとの個別ZIPが必要な場合は、オプションを付けずに `python3 scripts/package_skills.py` を実行します。
+インストーラーは、このマシンにすでにあるツールのスキル用ディレクトリ（`~/.agents/skills`、`~/.codex/skills` など）に全スキルをリンクします。`./install.sh --dry-run` で事前確認、`./install.sh --update` で更新できます。`~/.claude/skills` があればそこにもリンクするため、Claude Codeプラグインを入れたマシンでは同じスキルが二重に表示されます。Claude Codeではどちらか一方を使ってください。
 
 ## 対応環境と限界
 
@@ -155,7 +204,7 @@ Superforgeは、現在のチャットで使っているモデル自体を安く�
 
 ```text
 skills/superforge/            入口となるThin Router
-skills/superforge-*/          14の専門スキル
+skills/superforge-*/          15の専門スキル
 workflows/                    Claude Code向けの任意ワークフロー
 scripts/                      配布物の生成と機械的な検査
 assets/                       言語別の公開図版

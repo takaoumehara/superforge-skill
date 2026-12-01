@@ -80,7 +80,7 @@ flowchart TD
 
 ## 🚀 安装与使用
 
-### 🖥️ 一次性安装全部十四个技能
+### 🖥️ 一次性安装全部十五个技能
 
 ```bash
 git clone https://github.com/takaoumehara/superforge-skill

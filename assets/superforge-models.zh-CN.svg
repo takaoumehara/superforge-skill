@@ -30,7 +30,7 @@
   <rect x="340" y="118" width="244" height="282" rx="18" fill="#16342f" stroke="#3fa98a" stroke-width="1.5"/>
   <text x="360" y="156" class="label accent" text-anchor="start">02</text>
   <text x="360" y="196" class="label white" text-anchor="start">阶段边界</text>
-  <text x="360" y="254" class="body accent" text-anchor="start">99行路由器 · 713词</text>
+  <text x="360" y="254" class="body accent" text-anchor="start">100行路由器 · 775词</text>
   <text x="360" y="326" class="small muted" text-anchor="start">读取一次，之后复用当前路径</text>
   <path class="arrow" d="M587 259 H603"/>
   <rect x="610" y="118" width="244" height="282" rx="18" fill="#2b2650" stroke="#7767ca" stroke-width="1.5"/>

@@ -41,6 +41,7 @@ or release.
 | Idea | `superforge-brain` |
 | Market/pricing | `superforge-biz` |
 | Brand/media | `superforge-brand` |
+| Video/article/LP story | `superforge-story` |
 | Cinematic scroll | `superforge-scroll` |
 | Interface/UX | `superforge-ui` |
 | Multi-component build | `superforge-dev` |

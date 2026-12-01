@@ -19,7 +19,7 @@ EVALS = SUPERFORGE / "evals/evals.json"
 READMES = sorted(SUPERFORGE.glob("README*.md"))
 
 SPECIALISTS = (
-    "superforge-brain", "superforge-biz", "superforge-brand",
+    "superforge-brain", "superforge-biz", "superforge-brand", "superforge-story",
     "superforge-scroll", "superforge-ui", "superforge-dev",
     "superforge-test", "superforge-debug", "superforge-a11y",
     "superforge-roast", "superforge-verify", "superforge-secure",

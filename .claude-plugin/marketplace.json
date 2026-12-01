@@ -5,14 +5,14 @@
     "url": "https://github.com/takaoumehara"
   },
   "metadata": {
-    "description": "Marketplace for the Superforge skill suite: one thin router plus fourteen product specialists."
+    "description": "Marketplace for the Superforge skill suite: one thin router plus fifteen product specialists."
   },
   "plugins": [
     {
       "name": "superforge-skills",
       "source": "./",
-      "description": "One thin router chooses among fourteen product specialists. Start a meaningful phase once, continue follow-up edits normally, and verify before release.",
-      "version": "5.1.0",
+      "description": "One thin router chooses among fifteen product specialists. Start a meaningful phase once, continue follow-up edits normally, and verify before release.",
+      "version": "5.2.0",
       "author": {
         "name": "Takao Umehara",
         "url": "https://github.com/takaoumehara"
@@ -20,7 +20,284 @@
       "homepage": "https://github.com/takaoumehara/superforge-skill",
       "repository": "https://github.com/takaoumehara/superforge-skill",
       "license": "MIT",
-      "keywords": ["skills", "router", "product-development", "ui", "verification", "workflows"],
+      "keywords": [
+        "skills",
+        "router",
+        "product-development",
+        "ui",
+        "verification",
+        "workflows"
+      ],
+      "category": "development"
+    },
+    {
+      "name": "superforge-brain",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/takaoumehara/superforge-skill.git",
+        "path": "skills/superforge-brain"
+      },
+      "description": "Single-skill install of superforge-brain from the Superforge suite. Run the BreakBias engine — an exhaustive, machine-checkable idea sweep — or a lighter classic method (SCAMPER, Six Hats, Crazy 8s, How Might We).",
+      "version": "5.2.0",
+      "author": {
+        "name": "Takao Umehara",
+        "url": "https://github.com/takaoumehara"
+      },
+      "homepage": "https://github.com/takaoumehara/superforge-skill",
+      "repository": "https://github.com/takaoumehara/superforge-skill",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "superforge-biz",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/takaoumehara/superforge-skill.git",
+        "path": "skills/superforge-biz"
+      },
+      "description": "Single-skill install of superforge-biz from the Superforge suite. Decide whether a market is worth entering, then architect the business model on top of it.",
+      "version": "5.2.0",
+      "author": {
+        "name": "Takao Umehara",
+        "url": "https://github.com/takaoumehara"
+      },
+      "homepage": "https://github.com/takaoumehara/superforge-skill",
+      "repository": "https://github.com/takaoumehara/superforge-skill",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "superforge-brand",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/takaoumehara/superforge-skill.git",
+        "path": "skills/superforge-brand"
+      },
+      "description": "Single-skill install of superforge-brand from the Superforge suite. Define brand identity systems (naming, tone, visual tokens, VVA Matrix coordinates) and produce AI-generated visual and motion assets through prompt engineering for generate_image, Kie.ai, and Higgsfield — with the generation cost, the consistency recipe that makes a twelfth image match the first, and commercial provenance tracked.",
+      "version": "5.2.0",
+      "author": {
+        "name": "Takao Umehara",
+        "url": "https://github.com/takaoumehara"
+      },
+      "homepage": "https://github.com/takaoumehara/superforge-skill",
+      "repository": "https://github.com/takaoumehara/superforge-skill",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "superforge-story",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/takaoumehara/superforge-skill.git",
+        "path": "skills/superforge-story"
+      },
+      "description": "Single-skill install of superforge-story from the Superforge suite. Engineer short-form video scripts, articles, and landing-page copy with the five-step viral story method — Stop, Stay, Feel, Finish, Send — calibrated to the funnel stage (ToFu / MoFu / BoFu), and refuse to hand anything over until a written Story Audit passes every gate.",
+      "version": "5.2.0",
+      "author": {
+        "name": "Takao Umehara",
+        "url": "https://github.com/takaoumehara"
+      },
+      "homepage": "https://github.com/takaoumehara/superforge-skill",
+      "repository": "https://github.com/takaoumehara/superforge-skill",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "superforge-roast",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/takaoumehara/superforge-skill.git",
+        "path": "skills/superforge-roast"
+      },
+      "description": "Single-skill install of superforge-roast from the Superforge suite. Deliver an unsparing, compliment-free critique of a design, PRD, plan, architecture, copy, or UI to expose flaws before they ship.",
+      "version": "5.2.0",
+      "author": {
+        "name": "Takao Umehara",
+        "url": "https://github.com/takaoumehara"
+      },
+      "homepage": "https://github.com/takaoumehara/superforge-skill",
+      "repository": "https://github.com/takaoumehara/superforge-skill",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "superforge-dev",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/takaoumehara/superforge-skill.git",
+        "path": "skills/superforge-dev"
+      },
+      "description": "Single-skill install of superforge-dev from the Superforge suite. Build multi-component features by decomposing the work and dispatching subagents, assigning a model tier per subtask.",
+      "version": "5.2.0",
+      "author": {
+        "name": "Takao Umehara",
+        "url": "https://github.com/takaoumehara"
+      },
+      "homepage": "https://github.com/takaoumehara/superforge-skill",
+      "repository": "https://github.com/takaoumehara/superforge-skill",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "superforge-ui",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/takaoumehara/superforge-skill.git",
+        "path": "skills/superforge-ui"
+      },
+      "description": "Single-skill install of superforge-ui from the Superforge suite. Design and build interfaces across Web, iOS (SwiftUI), and Android (Jetpack Compose), covering layout, visual hierarchy, typography, responsive behaviour, state specification, and micro-interactions.",
+      "version": "5.2.0",
+      "author": {
+        "name": "Takao Umehara",
+        "url": "https://github.com/takaoumehara"
+      },
+      "homepage": "https://github.com/takaoumehara/superforge-skill",
+      "repository": "https://github.com/takaoumehara/superforge-skill",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "superforge-scroll",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/takaoumehara/superforge-skill.git",
+        "path": "skills/superforge-scroll"
+      },
+      "description": "Single-skill install of superforge-scroll from the Superforge suite. Build a scroll-scrubbed cinematic landing page where scroll drives a camera continuously through a generated world, with no cuts between scenes.",
+      "version": "5.2.0",
+      "author": {
+        "name": "Takao Umehara",
+        "url": "https://github.com/takaoumehara"
+      },
+      "homepage": "https://github.com/takaoumehara/superforge-skill",
+      "repository": "https://github.com/takaoumehara/superforge-skill",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "superforge-a11y",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/takaoumehara/superforge-skill.git",
+        "path": "skills/superforge-a11y"
+      },
+      "description": "Single-skill install of superforge-a11y from the Superforge suite. Audit and fix accessibility against WCAG 2.2, ARIA, Apple, and Material guidance — a seven-pass run (automated, keyboard, screen reader, zoom and reflow, colour, motion and time, forms and errors) that produces a criterion-by-criterion verdict instead of a scanner dump.",
+      "version": "5.2.0",
+      "author": {
+        "name": "Takao Umehara",
+        "url": "https://github.com/takaoumehara"
+      },
+      "homepage": "https://github.com/takaoumehara/superforge-skill",
+      "repository": "https://github.com/takaoumehara/superforge-skill",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "superforge-test",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/takaoumehara/superforge-skill.git",
+        "path": "skills/superforge-test"
+      },
+      "description": "Single-skill install of superforge-test from the Superforge suite. Decide what earns a test, then drive implementation through Red-Green-Refactor TDD across Web (Jest, Vitest, Playwright), iOS (Swift Testing, XCTest), and Android (JUnit, Compose Test), verifying each red and green state by actually running the suite.",
+      "version": "5.2.0",
+      "author": {
+        "name": "Takao Umehara",
+        "url": "https://github.com/takaoumehara"
+      },
+      "homepage": "https://github.com/takaoumehara/superforge-skill",
+      "repository": "https://github.com/takaoumehara/superforge-skill",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "superforge-debug",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/takaoumehara/superforge-skill.git",
+        "path": "skills/superforge-debug"
+      },
+      "description": "Single-skill install of superforge-debug from the Superforge suite. Root-cause-first debugging with FailForward learning memory, which recalls past failures before diagnosing and records new ones after, in a committed docs/failforward.md that survives the session.",
+      "version": "5.2.0",
+      "author": {
+        "name": "Takao Umehara",
+        "url": "https://github.com/takaoumehara"
+      },
+      "homepage": "https://github.com/takaoumehara/superforge-skill",
+      "repository": "https://github.com/takaoumehara/superforge-skill",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "superforge-secure",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/takaoumehara/superforge-skill.git",
+        "path": "skills/superforge-secure"
+      },
+      "description": "Single-skill install of superforge-secure from the Superforge suite. Security review for products built by small teams — seven passes (secrets, authentication, authorization, input handling, data at rest and in transit, dependencies, exposed surface) producing a finding-by-finding ledger instead of a scanner dump.",
+      "version": "5.2.0",
+      "author": {
+        "name": "Takao Umehara",
+        "url": "https://github.com/takaoumehara"
+      },
+      "homepage": "https://github.com/takaoumehara/superforge-skill",
+      "repository": "https://github.com/takaoumehara/superforge-skill",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "superforge-verify",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/takaoumehara/superforge-skill.git",
+        "path": "skills/superforge-verify"
+      },
+      "description": "Single-skill install of superforge-verify from the Superforge suite. Gate that blocks any completion claim until there is empirical runtime evidence — the test suite actually run, both mobile and desktop viewports checked, and native iOS or Android simulator runs confirmed.",
+      "version": "5.2.0",
+      "author": {
+        "name": "Takao Umehara",
+        "url": "https://github.com/takaoumehara"
+      },
+      "homepage": "https://github.com/takaoumehara/superforge-skill",
+      "repository": "https://github.com/takaoumehara/superforge-skill",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "superforge-ship",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/takaoumehara/superforge-skill.git",
+        "path": "skills/superforge-ship"
+      },
+      "description": "Single-skill install of superforge-ship from the Superforge suite. Decide whether a product may be released, a different question from whether it works.",
+      "version": "5.2.0",
+      "author": {
+        "name": "Takao Umehara",
+        "url": "https://github.com/takaoumehara"
+      },
+      "homepage": "https://github.com/takaoumehara/superforge-skill",
+      "repository": "https://github.com/takaoumehara/superforge-skill",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "superforge-handoff",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/takaoumehara/superforge-skill.git",
+        "path": "skills/superforge-handoff"
+      },
+      "description": "Single-skill install of superforge-handoff from the Superforge suite. Write the session state to a structured capsule in .handoff/, then commit and push it, so a different AI tool or model (Codex, Gemini CLI, Antigravity, Cursor, another Claude account) can resume the work from the repository.",
+      "version": "5.2.0",
+      "author": {
+        "name": "Takao Umehara",
+        "url": "https://github.com/takaoumehara"
+      },
+      "homepage": "https://github.com/takaoumehara/superforge-skill",
+      "repository": "https://github.com/takaoumehara/superforge-skill",
+      "license": "MIT",
       "category": "development"
     }
   ]

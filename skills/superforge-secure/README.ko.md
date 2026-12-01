@@ -81,7 +81,7 @@ flowchart TD
 
 ## 🚀 설치와 사용
 
-### 🖥️ 열네 개 스킬 한 번에 설치
+### 🖥️ 열다섯 개 스킬 한 번에 설치
 
 ```bash
 git clone https://github.com/takaoumehara/superforge-skill

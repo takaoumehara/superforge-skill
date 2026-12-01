@@ -80,7 +80,7 @@ Rollback path, a kill switch on the risky part specifically, a contact route tha
 
 ## 🚀 Install & Usage
 
-### 🖥️ Install all fourteen skills (once)
+### 🖥️ Install all fifteen skills (once)
 
 ```bash
 git clone https://github.com/takaoumehara/superforge-skill

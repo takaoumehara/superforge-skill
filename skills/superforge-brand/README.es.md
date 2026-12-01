@@ -62,9 +62,9 @@ El color y la tipografía pasan a `superforge-ui` para convertirse en tokens den
 
 ## 🚀 Instalación y uso
 
-### 🖥️ Instala las catorce skills (una sola vez)
+### 🖥️ Instala las quince skills (una sola vez)
 
-Clona el repositorio y ejecuta el instalador. Enlaza las catorce skills en todos los directorios de skills de tu máquina (Claude Code, Codex CLI, Gemini CLI, Antigravity).
+Clona el repositorio y ejecuta el instalador. Enlaza las quince skills en todos los directorios de skills de tu máquina (Claude Code, Codex CLI, Gemini CLI, Antigravity).
 
 ```bash
 git clone https://github.com/takaoumehara/superforge-skill

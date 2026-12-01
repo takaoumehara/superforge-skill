@@ -1,0 +1,55 @@
+# Builds every downloadable bundle and attaches it to a GitHub Release, so people
+# who do not use git or Python can install from a link:
+#   https://github.com/takaoumehara/superforge-skill/releases/latest/download/superforge-claude-web.zip
+#
+# Run it by pushing a version tag (git tag v5.2.0 && git push origin v5.2.0), or
+# from the Actions tab with a tag name.
+name: Release bundles
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to create or update (e.g. v5.2.0)'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Repository checks
+        run: |
+          python3 scripts/check_superforge_router.py
+          python3 scripts/check_library_discovery.py
+          python3 scripts/check_public_release.py --skip-zip
+
+      - name: Build bundles
+        run: |
+          python3 scripts/package_skills.py --all
+          python3 scripts/package_skills.py --claude-web
+          python3 scripts/check_public_release.py
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.inputs.tag || github.ref_name }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/*.zip --clobber
+          else
+            gh release create "$TAG" dist/*.zip --target "$GITHUB_SHA" --generate-notes \
+              --title "superforge $TAG"
+          fi
