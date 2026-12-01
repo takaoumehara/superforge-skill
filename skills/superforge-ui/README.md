@@ -66,7 +66,7 @@ A landing page is judged by a different metric than a product screen — a stran
 
 ## 🚀 Install & Usage
 
-### 🖥️ Install all fourteen skills (once)
+### 🖥️ Install all fifteen skills (once)
 
 Clone the repository and run the installer. It links every skill into every skills directory it finds on this machine — Claude Code, Codex CLI, Gemini CLI, Antigravity.
 

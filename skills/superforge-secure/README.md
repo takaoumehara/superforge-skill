@@ -81,7 +81,7 @@ Containment before diagnosis — the instinct to understand *how* first is the o
 
 ## 🚀 Install & Usage
 
-### 🖥️ Install all fourteen skills (once)
+### 🖥️ Install all fifteen skills (once)
 
 ```bash
 git clone https://github.com/takaoumehara/superforge-skill

@@ -8,7 +8,7 @@
 
 ## Qué es
 
-`superforge` es la puerta de entrada ligera a catorce skills especializadas.
+`superforge` es la puerta de entrada ligera a quince skills especializadas.
 Clasifica la petición como Small, Medium o Large, elige una sola especialista
 principal cuando hace falta y conserva las puertas de verificación y publicación.
 

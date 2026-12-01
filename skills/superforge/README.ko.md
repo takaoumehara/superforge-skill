@@ -8,7 +8,7 @@
 
 ## 무엇인가요?
 
-`superforge`는 14개의 `superforge-*` 전문 스킬로 연결하는 가벼운 입구입니다.
+`superforge`는 15개의 `superforge-*` 전문 스킬로 연결하는 가벼운 입구입니다.
 요청을 Small / Medium / Large로 나누고, 필요할 때 주 담당 하나를 선택하며,
 검증과 출시 판단 단계를 유지합니다.
 

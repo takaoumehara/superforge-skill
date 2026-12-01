@@ -54,7 +54,7 @@ superforge — 重新设计新手引导，让第一次使用的人能在三分�
   <img src="./assets/superforge-models.zh-CN.svg" alt="Superforge只加载当前规模和阶段所需的上下文" width="100%">
 </p>
 
-## 十四条专业路径
+## 十五条专业路径
 
 `superforge` 是统一入口，可以把工作交给：
 
@@ -63,6 +63,7 @@ superforge — 重新设计新手引导，让第一次使用的人能在三分�
 | 思考 | [`superforge-brain`](./skills/superforge-brain/README.md) | 探索并评估产品创意 |
 | 思考 | [`superforge-biz`](./skills/superforge-biz/README.md) | 市场、定价、商业模式和价值论证 |
 | 思考 | [`superforge-brand`](./skills/superforge-brand/README.md) | 品牌方向、语调和视觉系统 |
+| 思考 | [`superforge-story`](./skills/superforge-story/README.md) | 让人停下、看完并转发的短视频脚本、文章和落地页文案 |
 | 思考 | [`superforge-roast`](./skills/superforge-roast/README.md) | 在用户发现之前暴露薄弱点 |
 | 构建 | [`superforge-dev`](./skills/superforge-dev/README.md) | 规划并实现多组件功能 |
 | 构建 | [`superforge-ui`](./skills/superforge-ui/README.md) | 设计并构建Web、iOS和Android界面 |
@@ -107,7 +108,7 @@ Superforge把工作、完成验证和发布许可分开。`superforge-verify` �
 /plugin install superforge-skills@superforge
 ```
 
-会一并安装路由器、十四个专业技能和可选的动态workflow。
+会一并安装路由器、十五个专业技能和可选的动态workflow。
 
 ### 其他本地AI工具（Codex、Gemini CLI等）或手动安装到Claude Code
 
@@ -127,7 +128,7 @@ Windows请使用 `.\install.ps1`。安装程序会把十五个技能链接到机
 python3 scripts/package_skills.py --claude-web
 ```
 
-如果Claude.ai中没有显示Skills，请先在 **Settings → Capabilities** 中启用 **Code execution and file creation**。然后打开 **Customize → Skills**，依次选择 **+ → Create skill → Upload a skill**，再上传 `dist/superforge-claude-web.zip`。路由器和十四份专业指南都包含在一个顶层 `superforge` 技能中，因此只需上传一次。Claude.ai没有Claude Code的动态workflow运行环境，压缩包会改用完整的文字流程。
+如果Claude.ai中没有显示Skills，请先在 **Settings → Capabilities** 中启用 **Code execution and file creation**。然后打开 **Customize → Skills**，依次选择 **+ → Create skill → Upload a skill**，再上传 `dist/superforge-claude-web.zip`。路由器和十五份专业指南都包含在一个顶层 `superforge` 技能中，因此只需上传一次。Claude.ai没有Claude Code的动态workflow运行环境，压缩包会改用完整的文字流程。
 
 如需每个技能各自的ZIP，请直接运行不带参数的 `python3 scripts/package_skills.py`。
 
@@ -147,7 +148,7 @@ Superforge不会降低当前聊天模型本身的价格，不保证结果正确�
 
 ```text
 skills/superforge/            Thin Router
-skills/superforge-*/          十四个专业技能
+skills/superforge-*/          十五个专业技能
 workflows/                    可选Claude Code workflow
 scripts/                      打包与确定性检查
 assets/                       本地化公开图表

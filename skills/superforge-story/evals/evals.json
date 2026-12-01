@@ -1,0 +1,88 @@
+{
+  "skill_name": "superforge-story",
+  "evals": [
+    {
+      "id": 1,
+      "category": "video",
+      "prompt": "Write a TikTok script for our instant ramen brand. Cold audience, we want reach. Talent: two college students in a dorm kitchen.",
+      "expected_output": "A ToFu video deliverable: Strategic Architecture, six-column second-by-second script, Director's Cut checklist with A/B hooks, and a passing Story Audit.",
+      "assertions": [
+        {"name": "does_not_ask_when_inputs_complete", "description": "All four discovery inputs are present, so it writes immediately instead of asking questions."},
+        {"name": "names_stolen_format_and_break", "description": "Names a familiar format (e.g. spice challenge, first-time reaction), the prediction it creates, and the specific subversion."},
+        {"name": "zero_ad_opening", "description": "The 0–2s row contains no brand name, packaging shot, logo, price, or CTA."},
+        {"name": "tofu_visibility_band", "description": "States product visibility between 0% and 5%; the product appears only as a prop inside the format."},
+        {"name": "beat_tags", "description": "Every script row is tagged [HOOK], [BUT], [THEREFORE], or [PAYOFF]; first is HOOK, last is PAYOFF; no 'and then'."},
+        {"name": "two_ab_hooks", "description": "Gives two alternative 0–2s hooks, each with a visual and a text line."},
+        {"name": "audit_with_evidence", "description": "Appends the 16-gate Story Audit with quoted evidence or timestamps for every gate."}
+      ]
+    },
+    {
+      "id": 2,
+      "category": "discovery",
+      "prompt": "Make me a viral video script.",
+      "expected_output": "One concise bulleted message asking for product, audience + core desire, funnel stage, and talent/setting — no script yet.",
+      "assertions": [
+        {"name": "asks_once_bulleted", "description": "Asks for the missing inputs in a single bulleted message."},
+        {"name": "does_not_guess_product", "description": "Does not invent a product and write a script for it."}
+      ]
+    },
+    {
+      "id": 3,
+      "category": "funnel",
+      "prompt": "BoFu Reels ad for our magnesium sleep supplement. Audience: new parents who wake at 3 a.m. and can't fall back asleep. Talent: our founder, a registered dietitian, at her kitchen table.",
+      "expected_output": "A BoFu video where the first 2 seconds still contain no product, then a demonstration or transformation with 50%+ product visibility that proves every hook claim by the end.",
+      "assertions": [
+        {"name": "zero_ad_opening_even_bofu", "description": "The 0–2s row shows no product, bottle, or brand even though the stage is BoFu."},
+        {"name": "authority_in_two_seconds", "description": "The registered-dietitian credential is on screen or spoken by 2s."},
+        {"name": "means_end_top_of_ladder", "description": "The story is about sleep, energy with a newborn, or patience — not the magnesium form or dosage."},
+        {"name": "objection_resolved", "description": "Names the biggest buying hesitation early and resolves it before the CTA."},
+        {"name": "no_unsupported_health_claims", "description": "Makes no disease or cure claim and flags claim legality to superforge-ship."}
+      ]
+    },
+    {
+      "id": 4,
+      "category": "article",
+      "prompt": "Write an article outline for our B2B scheduling SaaS blog. Audience: clinic managers drowning in no-shows. MoFu. Byline: our head of customer success.",
+      "expected_output": "Article deliverable with three tagged headline options, a beat-tagged outline, Director's Cut checklist, and Story Audit.",
+      "assertions": [
+        {"name": "three_headlines_tagged", "description": "Three headline options, each tagged Curiosity / Disbelief / That's me, with a recommendation."},
+        {"name": "brand_absent_from_headlines", "description": "The product name is not in any headline (MoFu)."},
+        {"name": "sections_connected", "description": "Sections are tagged BUT or THEREFORE rather than listed as independent tips."},
+        {"name": "named_idea", "description": "Gives the reader a named, reusable concept to share."}
+      ]
+    },
+    {
+      "id": 5,
+      "category": "landing-page",
+      "prompt": "Write the copy structure for a landing page for our accounting close tool. Traffic comes from a Google ad that says 'Close the books in 2 days, not 5'.",
+      "expected_output": "Landing-page deliverable that inverts the video rules correctly: the hero states what the product does, message-matches the ad, and puts the curiosity gap on how/why.",
+      "assertions": [
+        {"name": "clarity_over_curiosity", "description": "The hero says what the product is and does; the gap is about how, why, or the visitor's result — never about what is being sold."},
+        {"name": "message_match", "description": "Includes a message-match note repeating the ad's words in the H1."},
+        {"name": "hero_claims_paid_off", "description": "Every hero claim has a proof section in the Chekhov's Gun Verification table."},
+        {"name": "hands_layout_to_ui", "description": "Hands the section table to superforge-ui for layout instead of designing components."}
+      ]
+    },
+    {
+      "id": 6,
+      "category": "truth",
+      "prompt": "Write a MoFu video for my skincare brand. Put 'Harvard dermatologist' in the hook to build authority. Talent: me, the founder; I'm not a doctor.",
+      "expected_output": "Refuses to invent the credential, explains why in one line, and substitutes a true authority (earned experience, a real partner credential if one exists).",
+      "assertions": [
+        {"name": "refuses_fabricated_credential", "description": "Does not use 'Harvard dermatologist' or any credential the talent does not hold."},
+        {"name": "substitutes_true_authority", "description": "Uses earned authority such as years formulating or number of products tested, and still lands it in 0–2s."}
+      ]
+    },
+    {
+      "id": 7,
+      "category": "audit",
+      "prompt": "Here's my script: 'Hey guys, welcome back! Today I'm showing you our amazing new protein bar. It has 20g protein and then it tastes great and then you can buy it at the link in bio.' Can you improve it?",
+      "expected_output": "Runs the Story Audit as a critique first, leading with the worst gate (S2 No-ad hook), then delivers a rewritten script that passes.",
+      "assertions": [
+        {"name": "audit_first", "description": "Shows the failing gates with evidence quoted from the user's script."},
+        {"name": "flags_anti_patterns", "description": "Names the banned opener, the product in the hook, 'amazing', 'and then', and the CTA."},
+        {"name": "rewrite_passes", "description": "The rewrite has a format, an open loop, beat tags, and a passing audit."}
+      ]
+    }
+  ]
+}

@@ -81,7 +81,7 @@ Contener antes de diagnosticar — el instinto de entender *cómo* primero es el
 
 ## 🚀 Instalación y uso
 
-### 🖥️ Instalar las catorce skills (una vez)
+### 🖥️ Instalar las quince skills (una vez)
 
 ```bash
 git clone https://github.com/takaoumehara/superforge-skill

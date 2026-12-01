@@ -63,6 +63,17 @@ treat any absence as "do it inline".
 | Social and share surfaces | `social-content`, `social-export`, `share-card` |
 | Press | `press-media` |
 
+### `superforge-story` — videos, articles, landing-page copy
+| Step | Delegate to |
+|---|---|
+| Choosing a format to steal | inline — `superforge-story/references/format-library.md` — no external skill needed |
+| Why a rule works, and how far the evidence goes | inline — `superforge-story/references/science.md` — no external skill needed |
+| Checking a draft before hand-off | inline — `superforge-story/references/audit.md`, then `scripts/story_lint.py` on a saved file |
+| Brand voice the copy must sound like | `superforge-brand` (`docs/brand.md`) |
+| Landing-page layout and build | `superforge-ui` |
+| Japanese copy polish | `japanese-copywriting` |
+| Social posting calendar, captions at scale | `social-content` |
+
 ### `superforge-ui` — interface
 | Step | Delegate to |
 |---|---|

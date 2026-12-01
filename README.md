@@ -54,15 +54,16 @@ This is a **Thin Router**. It does not load the whole suite on every request.
   <img src="./assets/superforge-models.svg" alt="Superforge loads only the context needed for the current size and phase" width="100%">
 </p>
 
-## Fourteen specialist routes
+## Fifteen specialist routes
 
-`superforge` is the concierge. These fourteen skills are the workshop it can route to:
+`superforge` is the concierge. These fifteen skills are the workshop it can route to:
 
 | Phase | Specialist | Responsibility |
 |---|---|---|
 | Think | [`superforge-brain`](./skills/superforge-brain/README.md) | explore and judge product ideas |
 | Think | [`superforge-biz`](./skills/superforge-biz/README.md) | market, pricing, business model, and value case |
 | Think | [`superforge-brand`](./skills/superforge-brand/README.md) | brand direction, voice, and visual system |
+| Think | [`superforge-story`](./skills/superforge-story/README.md) | video scripts, articles, and landing-page copy that stop, hold, and get shared |
 | Think | [`superforge-roast`](./skills/superforge-roast/README.md) | expose weak assumptions before they reach users |
 | Build | [`superforge-dev`](./skills/superforge-dev/README.md) | plan and implement multi-component features |
 | Build | [`superforge-ui`](./skills/superforge-ui/README.md) | design and build Web, iOS, and Android interfaces |
@@ -111,7 +112,7 @@ It writes project state only when the decision must survive the conversation. It
 /plugin install superforge-skills@superforge
 ```
 
-This installs the router, all fourteen specialists, and the optional dynamic workflows.
+This installs the router, all fifteen specialists, and the optional dynamic workflows.
 
 ### Other local AI tools (Codex, Gemini CLI, …) or a manual Claude Code install
 
@@ -133,7 +134,7 @@ The installer links every skill into the compatible tool directories already pre
 
 ### Claude.ai in the browser — one ZIP
 
-Build one standalone upload containing the router and all fourteen specialist guides:
+Build one standalone upload containing the router and all fifteen specialist guides:
 
 ```bash
 python3 scripts/package_skills.py --claude-web
@@ -159,7 +160,7 @@ Superforge does not make the active chat model cheaper, guarantee correctness, r
 
 ```text
 skills/superforge/            Thin Router
-skills/superforge-*/          fourteen specialist skills
+skills/superforge-*/          fifteen specialist skills
 workflows/                    optional Claude Code workflow enforcement
 scripts/                      packaging and deterministic checks
 assets/                       localized public diagrams

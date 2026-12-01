@@ -32,6 +32,7 @@ SPECIALISTS = (
     "superforge-brain",
     "superforge-biz",
     "superforge-brand",
+    "superforge-story",
     "superforge-roast",
     "superforge-dev",
     "superforge-ui",

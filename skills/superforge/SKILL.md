@@ -46,6 +46,7 @@ When uncertain, choose the smaller route until evidence requires promotion.
 | Idea is unclear | `superforge-brain` |
 | Market, pricing, acquisition, viability | `superforge-biz` |
 | Brand, voice, identity, generated media | `superforge-brand` |
+| Video script, article, or landing-page story and copy | `superforge-story` |
 | Cinematic scroll or video-scrub world | `superforge-scroll` |
 | Interface or product UX | `superforge-ui` |
 | Multi-component implementation | `superforge-dev` |
@@ -58,8 +59,7 @@ When uncertain, choose the smaller route until evidence requires promotion.
 | Release readiness, legal/ops checks | `superforge-ship` |
 | Hand off to another tool, model, or async agent | `superforge-handoff` |
 
-Treat the desired outcome as sufficient input; do not require a specialist or technology name. Announce the entry, size, and current route in one line, then work. Ask about the route only
-when two materially different goals remain plausible.
+Treat the desired outcome as sufficient input; do not require a specialist or technology name. Announce the entry, size, and current route in one line, then work. Ask about the route only when two materially different goals remain plausible.
 
 ## 4. Enforce the skill budget
 

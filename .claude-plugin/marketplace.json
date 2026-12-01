@@ -5,13 +5,13 @@
     "url": "https://github.com/takaoumehara"
   },
   "metadata": {
-    "description": "Marketplace for the Superforge skill suite: one thin router plus fourteen product specialists."
+    "description": "Marketplace for the Superforge skill suite: one thin router plus fifteen product specialists."
   },
   "plugins": [
     {
       "name": "superforge-skills",
       "source": "./",
-      "description": "One thin router chooses among fourteen product specialists. Start a meaningful phase once, continue follow-up edits normally, and verify before release.",
+      "description": "One thin router chooses among fifteen product specialists. Start a meaningful phase once, continue follow-up edits normally, and verify before release.",
       "version": "5.1.0",
       "author": {
         "name": "Takao Umehara",

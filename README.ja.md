@@ -54,15 +54,16 @@ superforge — 初めての人が3分で公開まで進めるよう、オンボ�
   <img src="./assets/superforge-models.ja.svg" alt="作業規模に応じて必要な情報だけを読み込む仕組み" width="100%">
 </p>
 
-## 14の専門スキル
+## 15の専門スキル
 
-`superforge` が案内役となり、次の14スキルから適切なものを選びます。
+`superforge` が案内役となり、次の15スキルから適切なものを選びます。
 
 | フェーズ | 専門スキル | 担当 |
 |---|---|---|
 | 考える | [`superforge-brain`](./skills/superforge-brain/README.md) | プロダクト案の発想と評価 |
 | 考える | [`superforge-biz`](./skills/superforge-biz/README.md) | 市場、価格、事業モデル、価値の根拠 |
 | 考える | [`superforge-brand`](./skills/superforge-brand/README.md) | ブランドの方向性、言葉、視覚システム |
+| 考える | [`superforge-story`](./skills/superforge-story/README.md) | 止まって、見続けられて、シェアされる動画台本・記事・LPコピー |
 | 考える | [`superforge-roast`](./skills/superforge-roast/README.md) | ユーザーに見つかる前に弱点を洗い出す |
 | 作る | [`superforge-dev`](./skills/superforge-dev/README.md) | 複数要素からなる機能の計画と実装 |
 | 作る | [`superforge-ui`](./skills/superforge-ui/README.md) | Web・iOS・AndroidのUI設計と実装 |
@@ -111,7 +112,7 @@ Superforgeでは、次の3つを同じ扱いにしません。
 /plugin install superforge-skills@superforge
 ```
 
-ルーター、14の専門スキル、任意の動的ワークフローがまとめて入ります。
+ルーター、15の専門スキル、任意の動的ワークフローがまとめて入ります。
 
 ### その他のローカルAIツール（Codex、Gemini CLIなど）、またはClaude Codeへの手動導入
 
@@ -129,7 +130,7 @@ Windows PowerShellでは `./install.sh` の代わりに `.\install.ps1` を使�
 
 ### Claude Web版 — ZIP一つで導入
 
-ルーターと14の専門ガイドを一つにまとめたZIPを生成します。
+ルーターと15の専門ガイドを一つにまとめたZIPを生成します。
 
 ```bash
 python3 scripts/package_skills.py --claude-web
@@ -155,7 +156,7 @@ Superforgeは、現在のチャットで使っているモデル自体を安く�
 
 ```text
 skills/superforge/            入口となるThin Router
-skills/superforge-*/          14の専門スキル
+skills/superforge-*/          15の専門スキル
 workflows/                    Claude Code向けの任意ワークフロー
 scripts/                      配布物の生成と機械的な検査
 assets/                       言語別の公開図版

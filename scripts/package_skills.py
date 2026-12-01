@@ -221,6 +221,7 @@ SPECIALIST_NAMES = (
     "superforge-brain",
     "superforge-biz",
     "superforge-brand",
+    "superforge-story",
     "superforge-roast",
     "superforge-dev",
     "superforge-ui",
@@ -253,7 +254,7 @@ CLAUDE_WEB_RESOURCE_PATTERN = re.compile(
 CLAUDE_WEB_README = """# Superforge for Claude.ai
 
 This is the single-upload Claude.ai edition of Superforge. It contains the thin
-router plus fourteen specialist guides, while preserving progressive disclosure.
+router plus fifteen specialist guides, while preserving progressive disclosure.
 
 ## Install
 
@@ -365,7 +366,7 @@ def package_claude_web():
     """Build one Claude.ai upload containing the router and all specialists.
 
     Claude.ai accepts one skill folder per ZIP. Specialist entrypoints therefore
-    become bundled GUIDE.md resources instead of fourteen additional SKILL.md
+    become bundled GUIDE.md resources instead of fifteen additional SKILL.md
     files. Their references, scripts, and assets keep their relative layout.
     """
     router_folder = os.path.join(SKILLS_DIR, "superforge")
@@ -445,7 +446,7 @@ def package_claude_web():
                 "Superforge for Claude.ai",
                 """## One upload, progressive disclosure
 
-This bundle carries fourteen specialist guides as resources beneath one
+This bundle carries fifteen specialist guides as resources beneath one
 top-level Superforge skill. The router reads only the selected guide. Claude
 Code dynamic workflows are intentionally excluded because Claude.ai cannot run
 that workflow runtime.

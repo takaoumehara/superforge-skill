@@ -54,7 +54,7 @@ superforge — 처음 온 사용자가 3분 안에 게시할 수 있도록 온�
   <img src="./assets/superforge-models.ko.svg" alt="현재 작업 규모와 단계에 필요한 컨텍스트만 읽는 구조" width="100%">
 </p>
 
-## 열네 가지 전문 경로
+## 열다섯 가지 전문 경로
 
 `superforge`가 안내 창구가 되어 다음 전문 스킬로 연결합니다.
 
@@ -63,6 +63,7 @@ superforge — 처음 온 사용자가 3분 안에 게시할 수 있도록 온�
 | 생각하기 | [`superforge-brain`](./skills/superforge-brain/README.md) | 제품 아이디어 탐색과 평가 |
 | 생각하기 | [`superforge-biz`](./skills/superforge-biz/README.md) | 시장, 가격, 사업 모델, 가치 근거 |
 | 생각하기 | [`superforge-brand`](./skills/superforge-brand/README.md) | 브랜드 방향, 말투, 시각 체계 |
+| 생각하기 | [`superforge-story`](./skills/superforge-story/README.md) | 멈추게 하고, 끝까지 보게 하고, 공유되는 영상 대본·글·랜딩 페이지 카피 |
 | 생각하기 | [`superforge-roast`](./skills/superforge-roast/README.md) | 사용자가 발견하기 전에 약점 확인 |
 | 만들기 | [`superforge-dev`](./skills/superforge-dev/README.md) | 여러 구성 요소를 가진 기능의 계획과 구현 |
 | 만들기 | [`superforge-ui`](./skills/superforge-ui/README.md) | Web, iOS, Android 인터페이스 설계와 구현 |
@@ -107,7 +108,7 @@ Superforge는 작업, 완료 검증, 출시 판단을 분리합니다. `superfor
 /plugin install superforge-skills@superforge
 ```
 
-라우터, 열네 전문 스킬, 선택적 동적 workflow가 함께 설치됩니다.
+라우터, 열다섯 전문 스킬, 선택적 동적 workflow가 함께 설치됩니다.
 
 ### 기타 로컬 AI 도구 (Codex, Gemini CLI 등) 또는 Claude Code 수동 설치
 
@@ -127,7 +128,7 @@ Windows에서는 `.\install.ps1`을 사용합니다. 설치 프로그램은 이�
 python3 scripts/package_skills.py --claude-web
 ```
 
-Claude.ai에 Skills가 보이지 않으면 먼저 **Settings → Capabilities**에서 **Code execution and file creation**을 켭니다. 그런 다음 **Customize → Skills**를 열고 **+ → Create skill → Upload a skill**을 차례로 선택한 뒤 `dist/superforge-claude-web.zip`을 업로드합니다. 라우터와 열네 전문 가이드가 하나의 `superforge` 스킬 안에 들어 있어 한 번만 업로드하면 됩니다. Claude.ai에는 Claude Code 동적 workflow 런타임이 없으므로 완전한 문서형 대체 절차를 사용합니다.
+Claude.ai에 Skills가 보이지 않으면 먼저 **Settings → Capabilities**에서 **Code execution and file creation**을 켭니다. 그런 다음 **Customize → Skills**를 열고 **+ → Create skill → Upload a skill**을 차례로 선택한 뒤 `dist/superforge-claude-web.zip`을 업로드합니다. 라우터와 열다섯 전문 가이드가 하나의 `superforge` 스킬 안에 들어 있어 한 번만 업로드하면 됩니다. Claude.ai에는 Claude Code 동적 workflow 런타임이 없으므로 완전한 문서형 대체 절차를 사용합니다.
 
 스킬별 ZIP이 필요하면 옵션 없이 `python3 scripts/package_skills.py`를 실행합니다.
 
@@ -147,7 +148,7 @@ Superforge는 현재 대화 모델 자체를 더 저렴하게 만들지 않고, 
 
 ```text
 skills/superforge/            Thin Router
-skills/superforge-*/          열네 전문 스킬
+skills/superforge-*/          열다섯 전문 스킬
 workflows/                    선택적 Claude Code workflow
 scripts/                      패키징과 결정론적 검사
 assets/                       현지화된 공개 다이어그램
