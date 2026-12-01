@@ -2,6 +2,8 @@
 
 [English](./README.md) · [日本語](./README.ja.md) · **简体中文** · [Español](./README.es.md) · [한국어](./README.ko.md)
 
+**网站：** [superforge-skill-docs.vercel.app](https://superforge-skill-docs.vercel.app)
+
 **一个入口，覆盖产品从想法到发布的全过程。只需说明目标，AI 会在策略、设计、开发、验证和发布中选择最小且足够的路径。**
 
 <!-- superforge-contract: phase-once auto-route follow-up -->
